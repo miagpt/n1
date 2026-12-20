@@ -26,6 +26,12 @@ curl -s  https://<owner>.github.io/<repo>/nonexistent -o /dev/null -w '%{http_co
 В инкогнито: 40 ч → 50 баллов и 6 задач, «Поделиться» даёт ссылку, после перезагрузки
 черновик сохраняется, «Удалить все данные» очищает.
 
+Если деплой падает с «not allowed to deploy to github-pages», значит у окружения
+`github-pages` включена политика ветвей (по умолчанию разрешён только `main`).
+Два выхода: добавить рабочую ветку в **Settings → Environments → github-pages →
+Deployment branches and tags** либо публиковать без привязки к окружению — так и
+сделано в `.github/workflows/pages.yml`, чтобы демо обновлялось из рабочей ветки.
+
 Особенности статической сборки:
 
 - `basePath` (`STATIC_BASE_PATH`) должен совпадать с именем репозитория, иначе
