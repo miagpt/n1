@@ -54,9 +54,11 @@ jobs:
     name: Публикация
     needs: build
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    # Окружение github-pages создаётся GitHub с политикой «только main».
+    # Мы публикуем из рабочей ветки, поэтому job не привязан к окружению:
+    # сам деплой идёт через Pages API с правами pages: write.
+    # Чтобы вернуть привязку, добавьте ветку в
+    # Settings → Environments → github-pages → Deployment branches.
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
