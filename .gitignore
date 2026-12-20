@@ -1,0 +1,19 @@
+# Зависимости и сборка
+node_modules
+.next
+out
+.static-stash
+next-env.d.ts
+*.tsbuildinfo
+
+# Секреты и локальные настройки
+.env*
+!.env.example
+.vercel
+drizzle.config.json
+
+# Отчёты и мусор ОС
+coverage
+*.log
+.DS_Store
+SESSION.md

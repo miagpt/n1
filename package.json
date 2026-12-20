@@ -1,0 +1,48 @@
+{
+  "name": "scopecut",
+  "version": "1.1.0",
+  "private": true,
+  "description": "ScopeCut — планировщик релиза под бюджет времени с зависимостями задач",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "build:static": "node scripts/build-static.mjs",
+    "serve": "node scripts/serve-static.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "npm run test:domain",
+    "test:domain": "node --experimental-strip-types --test tests/domain.mjs",
+    "test:api": "node tests/api.mjs",
+    "test:ui": "node tests/ui.mjs",
+    "check": "npm run lint && npm run typecheck && npm run test:domain && npm run build:static"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "drizzle-orm": "0.45.2",
+    "lucide-react": "^1.94.0",
+    "next": "16.4.6",
+    "pg": "8.20.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "^158.0.1",
+    "@types/node": "22.19.15",
+    "@types/pg": "8.18.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "dotenv": "17.3.1",
+    "drizzle-kit": "0.31.10",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.4.6",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "5.9.3"
+  }
+}
