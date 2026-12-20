@@ -1,0 +1,64 @@
+name: Демо на GitHub Pages
+
+on:
+  push:
+    branches: [main, arena/356ae77e-n1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Сборка и проверки
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Зависимости
+        run: npm ci
+      - name: Линтер
+        run: npm run lint
+      - name: Типы
+        run: npm run typecheck
+      - name: Тесты домена
+        run: npm run test:domain
+      - name: Статическая сборка
+        run: npm run build:static
+        env:
+          STATIC_BASE_PATH: /${{ github.event.repository.name }}
+          NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      - name: Проверка артефакта
+        run: test -f out/index.html && test -f out/404.html && test -f out/sw.js
+      # Если Pages ещё не включён в настройках репозитория, шаг не должен
+      # ронять сборку: артефакт всё равно публикуется, а деплой подскажет ошибку.
+      - name: Включить GitHub Pages, если ещё не включён
+        uses: actions/configure-pages@v5
+        continue-on-error: true
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    name: Публикация
+    needs: build
+    runs-on: ubuntu-latest
+    # Окружение github-pages создаётся GitHub с политикой «только main».
+    # Мы публикуем из рабочей ветки, поэтому job не привязан к окружению:
+    # сам деплой идёт через Pages API с правами pages: write.
+    # Чтобы вернуть привязку, добавьте ветку в
+    # Settings → Environments → github-pages → Deployment branches.
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

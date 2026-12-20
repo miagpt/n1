@@ -1,0 +1,9 @@
+.env*
+SESSION.md
+.git
+.github
+.next
+out
+node_modules
+tests
+drizzle.config.json
